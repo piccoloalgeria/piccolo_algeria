@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">Pizza Milanaise | Piccolo Algeria</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d9381e;
+            --secondary: #1a1a1a;
+            --accent: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--accent);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        header nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Language Switcher Dropdown Style */
+        .lang-select {
+            background: #2a2a2a;
+            color: var(--white);
+            border: 1px solid #444;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .lang-select:hover {
+            border-color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #b52e17;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section Styles */
+        .about-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-box {
+            background: var(--accent);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-box i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-box p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p, .info-card a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card a:hover {
+            color: var(--primary);
+        }
+
+        /* TikTok Section Styling */
+        .tiktok-section {
+            background: var(--white);
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin: 3rem auto;
+            max-width: 1100px;
+            padding: 4rem 2rem;
+        }
+
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media(max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <h1>Piccolo Algeria</h1>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="#about" data-i18n="nav-about">About</a>
+                <a href="#socials" data-i18n="nav-socials">TikTok & IG</a>
+                <a href="#contact" data-i18n="nav-contact">Location & Contact</a>
+            </nav>
+            <!-- Language Dropdown -->
+            <select id="langSwitch" class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2 data-i18n="hero-title">Pizza Milanaise</h2>
+        <p data-i18n="hero-subtitle">Authentic Italian taste right in the heart of Algiers</p>
+        <a href="#contact" class="btn" data-i18n="hero-btn">Order Now</a>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title" data-i18n="about-main-title">Our Story & Craft</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 data-i18n="about-title">The True Taste of Italy in Sidi Yahia</h3>
+                <p data-i18n="about-desc1">Welcome to <strong>Piccolo Algeria</strong> (Pizza Milanaise), where we bring the genuine craft of authentic Italian pizza straight to Algiers. Every pizza is crafted with passion, featuring high-quality ingredients, perfectly baked crusts, and rich flavors.</p>
+                <p data-i18n="about-desc2">Whether you're catching our latest recipe creations on TikTok or dropping by our spot on Boulevard Sidi Yahia, we strive to serve delicious food that keeps our community coming back for more.</p>
+                <a href="#contact" class="btn" style="margin-top: 1rem;" data-i18n="about-btn">Find Us Today</a>
+            </div>
+            <div class="about-features">
+                <div class="feature-box">
+                    <i class="fas fa-pizza-slice"></i>
+                    <h4 data-i18n="feat1-title">Freshly Baked</h4>
+                    <p data-i18n="feat1-desc">Prepared daily with top-tier ingredients.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-fire"></i>
+                    <h4 data-i18n="feat2-title">Italian Craft</h4>
+                    <p data-i18n="feat2-desc">Inspired by traditional recipes.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-map-pin"></i>
+                    <h4 data-i18n="feat3-title">Prime Spot</h4>
+                    <p data-i18n="feat3-desc">Located in vibrant Sidi Yahia.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-heart"></i>
+                    <h4 data-i18n="feat4-title">Community Favorite</h4>
+                    <p data-i18n="feat4-desc">Loved by thousands across Algiers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TikTok Feature Section -->
+    <section id="socials" class="tiktok-section">
+        <h2 class="section-title" style="margin-bottom: 1rem;" data-i18n="social-title">Watch Us on TikTok</h2>
+        <p style="color: #666; margin-bottom: 2rem;" data-i18n="social-desc">Check out our delicious creations and viral updates from <strong>@piccoloalgerie</strong></p>
+        
+        <div style="display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 1.5rem;">
+            <a href="https://www.tiktok.com/@piccoloalgerie?_r=1" target="_blank" class="btn" style="background: #000; display: inline-flex; align-items: center; gap: 10px;">
+                <i class="fab fa-tiktok"></i> <span data-i18n="social-btn">Visit @piccoloalgerie on TikTok</span>
+            </a>
+            <p style="font-size: 0.85rem; color: #888;" data-i18n="social-tip">Catch all our behind-the-scenes pizza preparations and updates live on our channel!</p>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section id="contact">
+        <h2 class="section-title" data-i18n="contact-main-title">Visit & Connect</h2>
+        <div class="info-grid">
+            <!-- Location -->
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3 data-i18n="loc-title">Our Location</h3>
+                <p data-i18n="loc-address">15 Boulevard Sidi Yahia<br>Bir Mourad Raïs, Alger</p>
+                <a href="https://maps.google.com/?q=15+boulvard+sidi+yahia+bir+mourad+rais+alger" target="_blank" style="margin-top: 1rem; color: var(--primary); font-weight: 500;" data-i18n="loc-link">Open in Google Maps</a>
+            </div>
+
+            <!-- Phone Numbers -->
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3 data-i18n="phone-title">Call Us</h3>
+                <a href="tel:+21328181638">+213 28 181 638</a>
+                <a href="tel:+213553083336">+213 5 53 08 33 36</a>
+            </div>
+
+            <!-- Instagram -->
+            <div class="info-card">
+                <i class="fab fa-instagram"></i>
+                <h3 data-i18n="ig-title">Instagram</h3>
+                <p data-i18n="ig-desc">Follow our daily photos & stories</p>
+                <a href="https://www.instagram.com/piccolo_algeria/" target="_blank" class="btn" style="display:inline-block; margin-top: 1rem; padding: 0.5rem 1.5rem; font-size: 0.9rem;">@piccolo_algeria</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p data-i18n="footer-text">&copy; 2026 Piccolo Algeria (Pizza Milanaise). All rights reserved.</p>
+    </footer>
+
+    <!-- Translation Script -->
+    <script>
+        const translations = {
+            en: {
+                title: "Pizza Milanaise | Piccolo Algeria",
+                "nav-about": "About",
+                "nav-socials": "TikTok & IG",
+                "nav-contact": "Location & Contact",
+                "hero-title": "Pizza Milanaise",
+                "hero-subtitle": "Authentic Italian taste right in the heart of Algiers",
+                "hero-btn": "Order Now",
+                "about-main-title": "Our Story & Craft",
+                "about-title": "The True Taste of Italy in Sidi Yahia",
+                "about-desc1": "Welcome to Piccolo Algeria (Pizza Milanaise), where we bring the genuine craft of authentic Italian pizza straight to Algiers. Every pizza is crafted with passion, featuring high-quality ingredients, perfectly baked crusts, and rich flavors.",
+                "about-desc2": "Whether you're catching our latest recipe creations on TikTok or dropping by our spot on Boulevard Sidi Yahia, we strive to serve delicious food that keeps our community coming back for more.",
+                "about-btn": "Find Us Today",
+                "feat1-title": "Freshly Baked",
+                "feat1-desc": "Prepared daily with top-tier ingredients.",
+                "feat2-title": "Italian Craft",
+                "feat2-desc": "Inspired by traditional recipes.",
+                "feat3-title": "Prime Spot",
+                "feat3-desc": "Located in vibrant Sidi Yahia.",
+                "feat4-title": "Community Favorite",
+                "feat4-desc": "Loved by thousands across Algiers.",
+                "social-title": "Watch Us on TikTok",
+                "social-desc": "Check out our delicious creations and viral updates from @piccoloalgerie",
+                "social-btn": "Visit @piccoloalgerie on TikTok",
+                "social-tip": "Catch all our behind-the-scenes pizza preparations and updates live on our channel!",
+                "contact-main-title": "Visit & Connect",
+                "loc-title": "Our Location",
+                "loc-address": "15 Boulevard Sidi Yahia<br>Bir Mourad Raïs, Alger",
+                "loc-link": "Open in Google Maps",
+                "phone-title": "Call Us",
+                "ig-title": "Instagram",
+                "ig-desc": "Follow our daily photos & stories",
+                "footer-text": "&copy; 2026 Piccolo Algeria (Pizza Milanaise). All rights reserved."
+            },
+            fr: {
+                title: "Pizza Milanaise | Piccolo Algeria",
+                "nav-about": "À propos",
+                "nav-socials": "TikTok & IG",
+                "nav-contact": "Adresse & Contact",
+                "hero-title": "Pizza Milanaise",
+                "hero-subtitle": "Le goût authentique de l'Italie en plein cœur d'Alger",
+                "hero-btn": "Commander",
+                "about-main-title": "Notre Histoire & Savoir-faire",
+                "about-title": "Le Vrai Goût de l'Italie à Sidi Yahia",
+                "about-desc1": "Bienvenue chez Piccolo Algeria (Pizza Milanaise), où nous vous apportons l'art véritable de la pizza italienne authentique directement à Alger. Chaque pizza est préparée avec passion, avec des ingrédients de premier choix.",
+                "about-desc2": "Que vous découvriez nos dernières créations sur TikTok ou que vous veniez nous rendre visite sur le boulevard Sidi Yahia, nous nous efforçons de servir des plats délicieux.",
+                "about-btn": "Nous Trouver",
+                "feat1-title": "Fraîchement Cuit",
+                "feat1-desc": "Préparé quotidiennement avec des ingrédients de qualité.",
+                "feat2-title": "Art Italien",
+                "feat2-desc": "Inspiré par des recettes traditionnelles.",
+                "feat3-title": "Emplacement Idéal",
+                "feat3-desc": "Situé dans le quartier animé de Sidi Yahia.",
+                "feat4-title": "Favori de la Communauté",
+                "feat4-desc": "Aimé par des milliers de personnes à Alger.",
+                "social-title": "Suivez-nous sur TikTok",
+                "social-desc": "Découvrez nos délicieuses créations et nos vidéos de @piccoloalgerie",
+                "social-btn": "Visiter @piccoloalgerie sur TikTok",
+                "social-tip": "Retrouvez toutes nos coulisses et préparations de pizza en direct sur notre chaîne !",
+                "contact-main-title": "Visiter & Connecter",
+                "loc-title": "Notre Adresse",
+                "loc-address": "15 Boulevard Sidi Yahia<br>Bir Mourad Raïs, Alger",
+                "loc-link": "Ouvrir dans Google Maps",
+                "phone-title": "Appelez-nous",
+                "ig-title": "Instagram",
+                "ig-desc": "Suivez nos photos et stories quotidiennes",
+                "footer-text": "&copy; 2026 Piccolo Algeria (Pizza Milanaise). Tous droits réservés."
+            },
+            ar: {
+                title: "بيتزا ميلانيز | بيزاكو الجزائر",
+                "nav-about": "معلومات عنا",
+                "nav-socials": "تيك توك وانستغرام",
+                "nav-contact": "الموقع والتواصل",
+                "hero-title": "بيتزا ميلانيز",
+                "hero-subtitle": "مذاق إيطالي أصيل في قلب الجزائر العاصمة",
+                "hero-btn": "اطلب الآن",
+                "about-main-title": "قصتنا وحرفيتنا",
+                "about-title": "المذاق الحقيقي لإيطاليا في سيدي يحيى",
+                "about-desc1": "مرحباً بكم في بيكولو الجزائر (بيتزا ميلانيز)، حيث نقدم الفن الحقيقي للبيتزا الإيطالية الأصيلة مباشرة إلى الجزائر. يتم تحضير كل بيتزا بشغف باستخدام مكونات عالية الجودة.",
+                "about-desc2": "سواء كنتم تشاهدون أحدث ابتكاراتنا على تيك توك أو تزوروننا في شارع سيدي يحيى، فإننا نسعى دائماً لتقديم طعام لذيذ يجعل مجتمعنا يعود إلينا مراراً وتكراراً.",
+                "about-btn": "اعثر علينا اليوم",
+                "feat1-title": "طازجة ومخبوزة",
+                "feat1-desc": "تُحضّر يومياً بأجود المكونات.",
+                "feat2-title": "حرفة إيطالية",
+                "feat2-desc": "مستوحاة من الوصفات التقليدية.",
+                "feat3-title": "موقع ممتاز",
+                "feat3-desc": "تقع في حي سيدي يحيى النابض بالحياة.",
+                "feat4-title": "مفضلة المجتمع",
+                "feat4-desc": "يحبها الآلاف في جميع أنحاء الجزائر.",
+                "social-title": "تابعونا على تيك توك",
+                "social-desc": "شاهدوا أشهى إبداعاتنا وتحديثاتنا من حسابنا <strong>@piccoloalgerie</strong>",
+                "social-btn": "زيارة @piccoloalgerie على تيك توك",
+                "social-tip": "تابعوا كواليس تحضير البيتزا وتحديثاتنا مباشرة على قناتنا!",
+                "contact-main-title": "زورونا وتواصلوا معنا",
+                "loc-title": "موقعنا",
+                "loc-address": "15 شارع سيدي يحيى<br>بئر مراد رايس، الجزائر",
+                "loc-link": "فتح في خريطة جوجل",
+                "phone-title": "اتصل بنا",
+                "ig-title": "انستغرام",
+                "ig-desc": "تابعوا صورنا اليومية وقصصنا",
+                "footer-text": "&copy; 2026 بيكولو الجزائر (بيتزا ميلانيز). جميع الحقوق محفوظة."
+            }
+        };
+
+        function changeLanguage(lang) {
+            const htmlRoot = document.getElementById('html-root');
+            
+            // Set text direction based on language
+            if (lang === 'ar') {
+                htmlRoot.setAttribute('dir', 'rtl');
+                htmlRoot.setAttribute('lang', 'ar');
+            } else {
+                htmlRoot.setAttribute('dir', 'ltr');
+                htmlRoot.setAttribute('lang', lang);
+            }
+
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Save user preference
+            localStorage.setItem('preferred-lang', lang);
+        }
+
+        // Check saved language preference on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred-lang') || 'en';
+            document.getElementById('langSwitch').value = savedLang;
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
